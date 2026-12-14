@@ -1,0 +1,8 @@
+/* Tambahan di luar template: tombol bahasa dan huruf Korea. */
+:root{--body:'Manrope','Pretendard Variable',sans-serif;--display:'Anton','Pretendard Variable',Impact,sans-serif}
+.lang-switch{display:flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);transition:color .2s}
+.lang-switch:hover,.lang-switch:focus-visible{color:var(--ink)}
+html[lang=ko]{word-break:keep-all}
+/* Tanda tangan "Nurhalizah" lebih panjang dari nama di template, kolomnya diperlebar di layar kecil. */
+@media(max-width:600px){.quote-panel{grid-template-columns:30px 1fr 92px}.quote-panel>.handwriting{font-size:23px}}
+@media(max-width:370px){.quote-panel{grid-template-columns:25px 1fr 84px}.quote-panel>.handwriting{font-size:21px}}
