@@ -75,3 +75,18 @@
 @media(max-width:370px){.loop-detail{min-height:215px}}
 /* Di HP penjelasan menempel di bawah layar, jadi tetap terlihat saat blok paling atas ditekan. */
 @media(max-width:760px) and (min-height:640px){.loop-detail{position:sticky;bottom:0;z-index:5;margin-inline:calc(-1*var(--gutter));padding:16px var(--gutter) 18px;background:#0e0d0a;border-top-color:#3a321b}}
+
+/* Template memakai huruf 6 sampai 10 px untuk banyak teks kecil. Aturan di bawah membesarkannya. */
+#root :is(.hero-bottom,.reel-button,.reel-button .muted,.hero-scroll,.edition,.motion-toggle span,.search-box span,.project-type,.project-category,.eyebrow,.education-row>span,.skill-tags>span,.quote-bottom,.experience-date,.experience-place,.award-list>button>span:first-child,.award-list small,.contact-cta,.contact-links small,.reel-screen-top,.reel-screen-top span,.reel-caption,.footer>span,.text-link,.shot-controls>span){font-size:11px}
+#root .hero :is(.availability,.hero-location,.hero-stats p,.hero-stats a){font-size:11px}
+@media(max-width:600px){
+  #root .hero-top{font-size:10px;gap:16px}
+  #root .hero :is(.availability,.hero-location,.hero-stats p){font-size:10px}
+  #root .hero .hero-award-stat a{font-size:10px;letter-spacing:-.01em}
+  #root .hero .hero-award-stat svg{display:none}
+  #root .availability{max-width:130px;line-height:1.5;text-align:right}
+  #root .hero-description{font-size:12px}
+}
+/* Kolom angka dinaikkan agar tidak menutupi nama. */
+@media(max-width:600px){#root .hero-side{bottom:322px}#root .primary-link{font-size:12px}}
+@media(max-width:370px){#root .hero-side{bottom:350px}#root .hero-scroll{display:none}}
