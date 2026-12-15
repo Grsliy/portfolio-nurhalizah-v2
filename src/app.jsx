@@ -58,9 +58,16 @@ function Header({ enabled, onToggle }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('home');
   useEffect(() => {
-    const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-15% 0px -65% 0px' });
-    document.querySelectorAll('main > section[id]').forEach(el => observer.observe(el));
-    return () => observer.disconnect();
+    const sections = [...document.querySelectorAll('main > section[id]')];
+    // The last section can be too short to reach the top, so the page end counts as reaching it.
+    const update = () => {
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
+      const passed = sections.filter(el => el.getBoundingClientRect().top < window.innerHeight * 0.35);
+      setActive((atEnd ? sections.at(-1) : passed.at(-1) || sections[0]).id);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update);
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
   }, []);
   useEffect(() => {
     const onKey = e => { if (e.key === 'Escape') setOpen(false); };
