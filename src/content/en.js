@@ -183,10 +183,10 @@ export default {
     title: ['LET’S WORK', 'TOGETHER'],
     text: ['For job openings, collaboration,', 'or questions about a project, send me an email.'],
     cta: 'SEND AN EMAIL',
-    email: 'email@example.com',
+    email: 'nurhalizahtappi@gmail.com',
     emailLabel: 'EMAIL',
     // Isi url untuk menampilkan tautan.
-    linkedin: { label: 'LINKEDIN', handle: '', url: '' },
+    linkedin: { label: 'LINKEDIN', handle: 'nurhalizahsalzabilatappi', url: 'https://www.linkedin.com/in/nurhalizahsalzabilatappi/' },
     github: { label: 'GITHUB', handle: '', url: '' },
     basedLabel: 'BASED IN',
     based: 'Yogyakarta, Indonesia',
