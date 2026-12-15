@@ -131,6 +131,28 @@ export default {
     }
   ],
 
+  // Bagian cara kerja pengendali skripsi. project harus sama persis dengan title salah satu entri di projects.
+  // Tahap terakhir di stages adalah plant yang disimulasikan di Typhoon HIL604.
+  loop: {
+    eyebrow: 'THESIS / GRID-FOLLOWING INVERTER',
+    title: ['HOW THE', 'CONTROLLER ', 'WORKS.'],
+    text: 'In my thesis, the controller runs on a real microcontroller, while the inverter and the grid are simulated in real time. Select a block to see what it does.',
+    open: 'OPEN THE THESIS PROJECT',
+    project: 'Grid-Following Inverter in Typhoon HIL',
+    controller: ['TI F28069M', 'Real microcontroller. Controller designed in PLECS.'],
+    plant: ['TYPHOON HIL604', 'Real-time simulation'],
+    wires: ['Voltage and current', 'PWM signals'],
+    parts: ['GRID', 'INVERTER'],
+    stages: [
+      { name: 'MEASURE', out: 'Voltage, current', title: 'Measure', text: 'The ADC reads the three-phase voltage and current, then the software scales them back to volts and amperes.' },
+      { name: 'SYNCHRONIZE', out: 'Grid angle, dq values', title: 'Synchronize with the grid', text: 'A phase-locked loop (PLL) finds the grid angle. With that angle, the three-phase signals become dq values, which stay constant in steady state and are easier to control.' },
+      { name: 'POWER LOOP', out: 'Current reference', title: 'Outer power loop', text: 'Measured active and reactive power are compared with their references. Two PI controllers turn the differences into current references.' },
+      { name: 'CURRENT LOOP', out: 'Voltage reference', title: 'Inner current loop', text: 'Two more PI controllers make the current follow its reference. Decoupling and grid voltage terms are added before the result returns to three-phase form.' },
+      { name: 'PWM', out: 'Switching signals', title: 'Generate PWM', text: 'The voltage reference is scaled, limited, and converted into the PWM signals that drive the inverter.' },
+      { name: 'PLANT', out: 'Voltage, current', title: 'Respond in real time', text: 'The Typhoon HIL604 simulates the inverter and the grid, then sends voltage and current back to the microcontroller. The controller was tested here under changing grid conditions and power reference steps.' }
+    ]
+  },
+
   about: {
     eyebrow: '02 / ABOUT',
     title: ['FROM PCB LAYOUT', 'TO REAL-TIME ', 'CONTROL.'],

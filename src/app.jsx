@@ -4,8 +4,10 @@ import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useSpri
 import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, MapPin, Linkedin, Github, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink, LayoutGrid, GalleryHorizontal } from 'lucide-react';
 import T from '@content';
 import brands from './data/brands.json';
+import ControlLoop from './loop.jsx';
 import './styles.css';
 import './i18n.css';
+import './extra.css';
 
 // Featured projects come first in the row.
 const archive = [...T.projects].sort((a, b) => Boolean(b.featured) - Boolean(a.featured));
@@ -370,6 +372,7 @@ function App() {
       <main>
         <Hero onProject={setProject}/>
         <Portfolio onProject={setProject}/>
+        {T.loop && <ControlLoop context={MotionContext} Reveal={Reveal} onOpen={() => setProject(archive.find(p => p.title === T.loop.project))}/>}
         <About/>
         <Journey onProject={setProject}/>
         <Contact onProject={setProject}/>

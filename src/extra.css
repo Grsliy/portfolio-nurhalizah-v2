@@ -1,0 +1,77 @@
+/* Cara kerja pengendali skripsi. */
+.loop{padding-top:56px;padding-bottom:60px;background:linear-gradient(120deg,#16130a 0%,#0a0909 55%)}
+.loop-heading{display:grid;grid-template-columns:1.2fr 1fr;gap:30px 80px;align-items:end;margin-bottom:38px}
+.loop-heading .eyebrow{display:block;margin-bottom:18px;color:var(--muted)}
+.loop-heading h2{font-size:clamp(34px,4.6vw,72px);line-height:1.1;letter-spacing:-.01em}
+.loop-heading p{max-width:520px;font-size:14px;line-height:1.75;color:var(--muted)}
+.loop-heading .text-link{margin-top:10px;min-height:44px}
+.loop-zone{border:1px solid #3a321b;background:#0d0c0a;padding:18px 20px 20px}
+.loop-hil{border-style:dashed}
+.loop-zone-name{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-bottom:16px;font-size:12px;color:var(--muted)}
+.loop-zone-name strong{font-size:13px;color:var(--ink);letter-spacing:.02em}
+.loop-mcu ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px;margin:0;padding:0;list-style:none}
+.loop-mcu li{position:relative}
+.loop-block{position:relative;width:100%;text-align:left;border:1px solid var(--line);background:#121110;transition:border-color .25s,background .25s}
+.loop-mcu .loop-block{display:flex;flex-direction:column;gap:5px;height:100%;min-height:118px;padding:14px 15px}
+.loop-block:hover,.loop-block:focus-visible{border-color:#8a6c10}
+.loop-block.active{border-color:var(--red);background:#211b08}
+.loop-num{font-size:22px;line-height:1.2;color:#8a6c10;transition:color .25s}
+.active>.loop-num{color:var(--red)}
+.loop-name{margin-top:auto;font-size:13px;font-weight:700;color:var(--ink)}
+.loop-out{font-size:12px;line-height:1.4;color:var(--muted)}
+
+/* Garis penghubung, dengan titik yang bergerak searah sinyal */
+.loop-mcu li:not(:last-child)::after{content:'';position:absolute;left:100%;top:50%;width:34px;height:1px;background:#8a6c10}
+.loop-mcu li:not(:last-child)::before,.loop-wire>i::after{content:'';position:absolute;z-index:1;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.loop-mcu li:not(:last-child)::before{left:100%;top:calc(50% - 3px)}
+.loop-wires{display:flex;justify-content:space-between;height:74px;padding:0 10%}
+.loop-wire{position:relative;display:flex;align-items:center}
+.loop-wire>i{position:absolute;left:0;top:0;bottom:0;width:1px;background:#8a6c10}
+.loop-wire>i::after{left:-3px;top:0}
+.loop-wire.up>i::after{top:auto;bottom:0}
+.loop-wire>em{padding-left:16px;font-size:12px;font-style:normal;color:var(--muted)}
+.loop-wire.down>em{order:-1;padding:0 16px 0 0}
+.loop-wire.down>i{left:auto;right:0}
+.running li:not(:last-child)::before{animation:loop-right 1.8s linear infinite}
+.running .loop-wire.down>i::after{animation:loop-down 1.8s linear infinite}
+.running .loop-wire.up>i::after{animation:loop-up 1.8s linear infinite}
+@keyframes loop-right{from{transform:translateX(0);opacity:0}15%,85%{opacity:1}to{transform:translateX(27px);opacity:0}}
+@keyframes loop-down{from{transform:translateY(0);opacity:0}15%,85%{opacity:1}to{transform:translateY(67px);opacity:0}}
+@keyframes loop-up{from{transform:translateY(0);opacity:0}15%,85%{opacity:1}to{transform:translateY(-67px);opacity:0}}
+
+.loop-hil .loop-block{display:grid;grid-template-columns:auto auto 1fr auto;gap:22px;align-items:center;min-height:84px;padding:10px 20px}
+.loop-part{font-size:13px;font-weight:700;color:var(--ink)}
+.loop-wave{height:54px;overflow:hidden}
+.loop-wave svg{display:block;width:100%;height:100%}
+.loop-wave path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
+.loop-wave .phase-0{stroke:var(--red)}.loop-wave .phase-1{stroke:#8f8a84}.loop-wave .phase-2{stroke:#6f5710}
+.running .loop-wave g{animation:loop-wave 2.4s linear infinite}
+@keyframes loop-wave{to{transform:translateX(-120px)}}
+.loop-detail{min-height:104px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.loop-detail>div{display:grid;grid-template-columns:1fr 1.7fr;gap:10px 60px;align-items:baseline}
+.loop-detail h3{display:flex;align-items:baseline;gap:14px;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.loop-detail h3>.display{font-size:26px;color:var(--red)}
+.loop-detail p{font-size:14px;line-height:1.75;color:#cfcac6}
+
+@media(max-width:1000px){.loop-mcu ol{gap:20px}.loop-mcu li:not(:last-child)::after{width:20px}.loop-mcu .loop-block{padding:12px 11px}.loop-name{font-size:12px}.loop-heading{gap:24px 40px}.loop-zone{padding-inline:14px}@keyframes loop-right{from{transform:translateX(0);opacity:0}15%,85%{opacity:1}to{transform:translateX(13px);opacity:0}}}
+@media(max-width:760px){
+  .loop{padding-top:38px;padding-bottom:40px}
+  .loop-heading{grid-template-columns:1fr;margin-bottom:26px}
+  .loop-mcu ol{grid-template-columns:1fr;gap:16px}
+  .loop-mcu .loop-block{display:grid;grid-template-columns:24px auto 1fr;align-items:center;gap:10px;min-height:52px;padding:8px 14px}
+  .loop-name{margin:0}.loop-out{text-align:right}
+  .loop-mcu li:not(:last-child)::after{left:25px;top:100%;width:1px;height:16px}
+  .loop-mcu li:not(:last-child)::before{left:22px;top:100%}
+  .running li:not(:last-child)::before{animation-name:loop-step}
+  @keyframes loop-step{from{transform:translateY(0);opacity:0}15%,85%{opacity:1}to{transform:translateY(9px);opacity:0}}
+  .loop-wires{height:60px;padding:0 24px}
+  @keyframes loop-down{from{transform:translateY(0);opacity:0}15%,85%{opacity:1}to{transform:translateY(53px);opacity:0}}
+  @keyframes loop-up{from{transform:translateY(0);opacity:0}15%,85%{opacity:1}to{transform:translateY(-53px);opacity:0}}
+  .loop-hil .loop-block{gap:12px;padding:8px 14px}
+  .loop-part{font-size:12px}
+  .loop-detail{min-height:190px}
+  .loop-detail>div{grid-template-columns:1fr}
+}
+@media(max-width:370px){.loop-detail{min-height:215px}}
+/* Di HP penjelasan menempel di bawah layar, jadi tetap terlihat saat blok paling atas ditekan. */
+@media(max-width:760px) and (min-height:640px){.loop-detail{position:sticky;bottom:0;z-index:5;margin-inline:calc(-1*var(--gutter));padding:16px var(--gutter) 18px;background:#0e0d0a;border-top-color:#3a321b}}
