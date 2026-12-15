@@ -1,4 +1,4 @@
-/* Tambahan di luar template: tombol bahasa dan huruf Korea. */
+/* Tambahan di luar template: tombol bahasa, huruf Korea, dan deretan proyek yang dapat digeser. */
 :root{--body:'Manrope','Pretendard Variable',sans-serif;--display:'Anton','Pretendard Variable',Impact,sans-serif}
 .lang-switch{display:flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);transition:color .2s}
 .lang-switch:hover,.lang-switch:focus-visible{color:var(--ink)}
@@ -6,3 +6,22 @@ html[lang=ko]{word-break:keep-all}
 /* Tanda tangan "Nurhalizah" lebih panjang dari nama di template, kolomnya diperlebar di layar kecil. */
 @media(max-width:600px){.quote-panel{grid-template-columns:30px 1fr 92px}.quote-panel>.handwriting{font-size:23px}}
 @media(max-width:370px){.quote-panel{grid-template-columns:25px 1fr 84px}.quote-panel>.handwriting{font-size:21px}}
+
+/* Deretan proyek. Barisnya sampai ke tepi kanan layar, jadi kartu berikutnya terlihat sebagian. */
+.rail{display:flex;gap:22px;margin-right:calc(-1*var(--gutter));padding-right:var(--gutter);overflow:auto hidden;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 auto;scroll-snap-align:start}
+.rail.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.rail.dragging *{pointer-events:none}
+.rail>.project-card{width:31%}
+.rail-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.rail-controls .icon-button:disabled{opacity:.35;cursor:default;background:none}
+.rail-toggle{gap:14px;margin-left:16px;white-space:nowrap}
+.rail-toggle:hover svg{transform:none}
+.rail-progress{position:relative;height:2px;margin-top:26px;background:var(--line)}
+.rail-progress span{position:absolute;top:0;bottom:0;background:var(--red)}
+@media(max-width:1000px){.rail>.project-card{width:44%}}
+@media(max-width:600px){.rail{gap:14px}.rail>.project-card{width:80%}.rail .project-card .project-open{aspect-ratio:1.6}.rail .project-card .project-caption h3{font-size:13px}.rail-controls .icon-button{display:none}.rail-toggle{margin-left:0}.rail-progress{margin-top:20px}}
+/* Judul panjang turun ke baris berikutnya, tidak dipotong. */
+.project-grid .project-caption{padding:12px 0}
+.project-grid .project-caption h3{white-space:normal;overflow:visible;line-height:1.35}

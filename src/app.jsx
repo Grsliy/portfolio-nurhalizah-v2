@@ -1,13 +1,14 @@
 import React, { useState, useEffect, useRef, useContext, createContext } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useSpring, useReducedMotion, useMotionValueEvent, useAnimationFrame, useInView } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, MapPin, Linkedin, Github, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, MapPin, Linkedin, Github, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink, LayoutGrid, GalleryHorizontal } from 'lucide-react';
 import T from '@content';
 import brands from './data/brands.json';
 import './styles.css';
 import './i18n.css';
 
-const archive = T.projects;
+// Featured projects come first in the row.
+const archive = [...T.projects].sort((a, b) => Boolean(b.featured) - Boolean(a.featured));
 
 const MotionContext = createContext(true);
 const EASE = [0.22, 1, 0.36, 1];
@@ -146,24 +147,83 @@ function BrandStrip() {
     </div></Reveal>;
 }
 
+// One row that slides sideways (swipe, mouse drag, arrows, or keyboard), or a grid with every item.
+function useRail(count) {
+  const enabled = useContext(MotionContext);
+  const ref = useRef(null);
+  const [all, setAll] = useState(false);
+  const [pos, setPos] = useState({ left: 0, size: 1 });
+  const measure = React.useCallback(() => {
+    const el = ref.current; if (!el) return;
+    // scrollWidth also counts cards that are still animating, so the width comes from the layout itself.
+    const first = el.firstElementChild, last = el.lastElementChild;
+    const content = first ? last.offsetLeft + last.offsetWidth - first.offsetLeft + parseFloat(getComputedStyle(el).paddingRight) : 0;
+    const width = Math.max(content, el.clientWidth);
+    setPos({ left: el.scrollLeft / width, size: el.clientWidth / width });
+  }, []);
+  useEffect(() => {
+    if (all || !ref.current) return;
+    ref.current.scrollLeft = 0; measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(ref.current);
+    // Filtered cards leave after their exit animation, so measure again once they are gone.
+    const cards = new MutationObserver(measure);
+    cards.observe(ref.current, { childList: true });
+    return () => { observer.disconnect(); cards.disconnect(); };
+  }, [all, count, measure]);
+  const move = direction => ref.current?.scrollBy({ left: direction * ref.current.clientWidth * 0.8, behavior: enabled ? 'smooth' : 'instant' });
+  const onPointerDown = e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    const el = ref.current, startX = e.clientX, startLeft = el.scrollLeft;
+    let dragged = false;
+    const onMove = ev => {
+      if (!dragged && Math.abs(ev.clientX - startX) < 6) return;
+      dragged = true; el.classList.add('dragging'); el.scrollLeft = startLeft - (ev.clientX - startX);
+    };
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp);
+      el.classList.remove('dragging');
+      if (!dragged) return;
+      // A drag that ends on a card must not open it
+      const stop = ev => { ev.stopPropagation(); ev.preventDefault(); };
+      window.addEventListener('click', stop, { capture: true, once: true });
+      setTimeout(() => window.removeEventListener('click', stop, { capture: true }), 0);
+    };
+    window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onUp);
+  };
+  const props = all ? {} : { onScroll: measure, onPointerDown, onDragStart: e => e.preventDefault() };
+  return { ref, all, setAll, pos, move, props };
+}
+
+function RailControls({ rail }) {
+  const R = T.work.rail, { all, setAll, pos, move } = rail, fits = pos.size > 0.995;
+  return <div className="rail-controls">
+    {!all && !fits && <><button className="icon-button" onClick={() => move(-1)} disabled={pos.left < 0.005} aria-label={R.previous}><ChevronLeft size={18}/></button><button className="icon-button" onClick={() => move(1)} disabled={pos.left + pos.size > 0.995} aria-label={R.next}><ChevronRight size={18}/></button></>}
+    {(all || !fits) && <button className="text-link rail-toggle" onClick={() => setAll(!all)} aria-pressed={all}>{all ? R.slide : R.all}{all ? <GalleryHorizontal size={17}/> : <LayoutGrid size={17}/>}</button>}
+  </div>;
+}
+
+function RailProgress({ rail }) {
+  if (rail.all || rail.pos.size > 0.995) return null;
+  return <div className="rail-progress" aria-hidden="true"><span style={{ width: `${rail.pos.size * 100}%`, left: `${rail.pos.left * 100}%` }}/></div>;
+}
+
 function Portfolio({ onProject }) {
   const [category, setCategory] = useState(T.work.all);
   const [query, setQuery] = useState('');
-  const [expanded, setExpanded] = useState(false);
-  const [limit, setLimit] = useState(9);
   const results = archive.filter(p => (category === T.work.all || p.category === category) && `${p.title} ${p.category} ${p.role}`.toLowerCase().includes(query.toLowerCase()));
-  const projects = expanded || category !== T.work.all || query ? results.slice(0, limit) : featured;
+  const rail = useRail(category + query + results.length);
   return <section id="portfolio" className="portfolio section-wrap">
-    <Reveal className="section-heading"><div><span className="eyebrow">{T.work.eyebrow}</span><h2>{T.work.title}<span className="accent">.</span></h2></div><button className="text-link" onClick={() => { if (expanded) { setExpanded(false); setCategory(T.work.all); setQuery(''); } else { setExpanded(true); setLimit(9); } }}>{expanded ? T.work.showSelected : T.work.showAll}<ArrowRight size={21}/></button></Reveal>
+    <Reveal className="section-heading"><div><span className="eyebrow">{T.work.eyebrow}</span><h2>{T.work.title}<span className="accent">.</span></h2></div><RailControls rail={rail}/></Reveal>
     <Reveal className="portfolio-toolbar">
       <div className="filters" role="group" aria-label={T.work.filtersAria}>
-        {categories.map(c => <button key={c} className={category === c ? 'selected' : ''} aria-pressed={category === c} onClick={() => { setCategory(c); setExpanded(true); setLimit(9); }}>{c}{c === category && <motion.span className="filter-line" layoutId="filter-line"/>}</button>)}
+        {categories.map(c => <button key={c} className={category === c ? 'selected' : ''} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}{c === category && <motion.span className="filter-line" layoutId="filter-line"/>}</button>)}
       </div>
-      <label className="search-box"><Search size={15}/><span>{T.work.search}</span><input aria-label={T.work.searchAria} type="search" placeholder={T.work.placeholder} value={query} onChange={e => { setQuery(e.target.value); setExpanded(true); setLimit(9); }}/></label>
+      <label className="search-box"><Search size={15}/><span>{T.work.search}</span><input aria-label={T.work.searchAria} type="search" placeholder={T.work.placeholder} value={query} onChange={e => setQuery(e.target.value)}/></label>
     </Reveal>
-    <motion.div className="project-grid" layout><AnimatePresence mode="popLayout">{projects.map((p, i) => <ProjectCard key={p.category + p.title + p.media} project={p} index={i} onOpen={onProject}/>)}</AnimatePresence></motion.div>
-    {projects.length === 0 && <div className="empty-state"><p>{T.work.empty(query)}</p><button className="text-link" onClick={() => { setQuery(''); setCategory(T.work.all); }}>{T.work.reset} <X size={15}/></button></div>}
-    {expanded && results.length > limit && <div className="load-more"><button className="outline-button" onClick={() => setLimit(v => v + 9)}>{T.work.more} <Plus size={16}/></button><span>{T.work.count(projects.length, results.length)}</span></div>}
+    <motion.div ref={rail.ref} className={rail.all ? 'project-grid' : 'project-grid rail'} layout layoutScroll {...rail.props}><AnimatePresence mode="popLayout">{results.map((p, i) => <ProjectCard key={p.category + p.title + p.media} project={p} index={i} onOpen={onProject}/>)}</AnimatePresence></motion.div>
+    <RailProgress rail={rail}/>
+    {results.length === 0 && <div className="empty-state"><p>{T.work.empty(query)}</p><button className="text-link" onClick={() => { setQuery(''); setCategory(T.work.all); }}>{T.work.reset} <X size={15}/></button></div>}
   </section>;
 }
 

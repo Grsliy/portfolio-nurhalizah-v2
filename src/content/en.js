@@ -57,22 +57,19 @@ export default {
     eyebrow: '01 / SELECTED WORK',
     title: 'PROJECTS & TRAINING',
     all: 'All',
-    showAll: 'ALL WORK',
-    showSelected: 'SELECTED WORK',
+    rail: { all: 'SHOW ALL', slide: 'SLIDE VIEW', previous: 'Previous projects', next: 'Next projects' },
     filtersAria: 'Work categories',
     search: 'Search',
     searchAria: 'Search work',
     placeholder: 'Keyword…',
     empty: q => `Nothing found for “${q}”.`,
     reset: 'Reset search',
-    more: 'Show more work',
-    count: (shown, total) => `${shown} of ${total} items`,
     open: title => `View ${title}`,
     types: { render: 'IMAGE SET', video: 'FILM / VIDEO', website: 'WEBSITE', image: 'PHOTO' },
     trainingCategory: 'Training'
   },
 
-  // Proyek dan pelatihan. featured: true = tampil di tiga kartu utama.
+  // Proyek dan pelatihan. featured: true = tampil paling depan di deretan.
   // type "render" dengan renders[] = beberapa gambar yang dapat digeser di jendela detail.
   projects: [
     {
