@@ -21,9 +21,9 @@ Hasil build masuk ke Asset/dist/ dan tidak ikut di-commit. GitHub Actions membua
 
 Hampir semua perubahan cukup dilakukan di en.js dan ko.js. Ubah keduanya bersamaan agar kedua bahasa tetap sama isinya.
 
-- Kontak. Ganti email@example.com dengan email asli di kedua berkas content, lalu di bagian noscript pada index.html dan ko.html. LinkedIn dan GitHub baru tampil setelah isian url diisi.
+- Kontak. Email dan tautan LinkedIn diatur di bagian contact pada kedua berkas content. Email juga tertulis di bagian noscript pada index.html dan ko.html. GitHub baru tampil setelah isian url diisi.
 - CV. Simpan PDF di Asset/cv/, lalu isi cv dengan path-nya, misalnya ./Asset/cv/cv-nurhalizah.pdf. Selama cv kosong, tombol unduh CV dan Resume disembunyikan.
-- Proyek. Setiap entri di projects punya type, category, year, title, role, description, image, dan media. Entri dengan featured: true tampil di tiga kartu utama. Proyek skripsi memakai type render dengan daftar renders, sehingga gambarnya dapat digeser di jendela detail.
+- Proyek. Setiap entri di projects punya type, category, year, title, role, description, image, dan media. Entri dengan featured: true tampil paling depan. Semua entri berada di satu deretan yang dapat digeser, dan tombol Show All menampilkannya sekaligus dalam grid. Proyek skripsi memakai type render dengan daftar renders, sehingga gambarnya dapat digeser di jendela detail.
 - Milestone. Isian project pada milestones harus sama persis dengan title salah satu proyek, karena tombolnya membuka proyek tersebut.
 - Angka di hero dihitung otomatis dari data. Jumlah proyek adalah semua entri selain kategori pelatihan, jumlah peran diambil dari experiences, dan jumlah pelatihan dari kategori Training (Inggris) atau 교육 (Korea).
 - Gambar baru disimpan di Asset/img/, lalu dirujuk dengan IMG + 'nama-berkas.jpg'.
