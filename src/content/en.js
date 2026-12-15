@@ -70,64 +70,146 @@ export default {
   },
 
   // Proyek dan pelatihan. featured: true = tampil paling depan di deretan.
-  // type "render" dengan renders[] = beberapa gambar yang dapat digeser di jendela detail.
+  // problem, work, tools, dan result tampil di jendela detail. Hapus result jika belum ada hasilnya.
+  // renders[] = gambar beserta keterangannya. Pakai type "render" jika gambarnya lebih dari satu.
+  // focus = bagian foto yang ditampilkan di kartu (object-position).
   projects: [
     {
-      featured: true, type: 'render', category: 'Power Electronics', year: '2026',
+      featured: true, type: 'render', category: 'Power Electronics', year: '2026', period: 'Dec 2025 – Jun 2026',
       title: 'Grid-Following Inverter in Typhoon HIL',
       role: 'Undergraduate thesis',
-      description: 'Designed a grid-following inverter controller in PLECS, ran it on a TI F28069M microcontroller, and connected it to a virtual grid on a Typhoon HIL604 to test grid synchronization in real time. The controller uses a PLL, an outer power loop and an inner current loop in the dq frame. Stability and dynamic response were tested under changing grid conditions and power reference steps.',
+      problem: 'An inverter connected to the grid has to stay synchronized with it, even when the grid conditions change.',
+      work: [
+        'Designed the controller in PLECS, with a PLL, an outer power loop, and an inner current loop in the dq frame.',
+        'Ran the controller on a TI F28069M microcontroller and connected it to a virtual inverter and grid on a Typhoon HIL604.',
+        'Tested grid synchronization with changing grid conditions and power reference steps.'
+      ],
+      tools: ['PLECS', 'TI F28069M', 'Typhoon HIL604'],
+      result: 'Control stability and system response were validated in real time under changing grid conditions.',
       image: IMG + 'thesis-setup.jpg', media: '',
-      renders: [{ image: IMG + 'thesis-setup.jpg' }, { image: IMG + 'thesis-control.png' }]
+      renders: [
+        { image: IMG + 'thesis-setup.jpg', caption: 'Test setup: PLECS, the TI F28069M board, and the Typhoon HIL604' },
+        { image: IMG + 'thesis-control.png', caption: 'Controller model in PLECS' }
+      ]
     },
     {
-      featured: true, type: 'image', category: 'PCB', year: '2025',
+      featured: true, type: 'render', category: 'PCB', year: '2025', period: 'Nov 2023 – Aug 2025',
       title: 'Humanoid Dance Robot',
       role: 'Electronics Engineer, Gadjah Mada Robotic Team',
-      description: 'Designed power-distribution PCBs in Autodesk Eagle, assembled the boards and cabling, and calibrated Dynamixel servos with Dynamixel Wizard. Handled hardware troubleshooting during testing and live demonstrations.',
-      image: IMG + 'robot-pcb.jpg', media: IMG + 'robot-pcb.jpg'
+      problem: 'A humanoid dance robot moves with smart servos, which need a reliable power supply and careful calibration.',
+      work: [
+        'Designed power-distribution PCBs in Autodesk Eagle, then assembled the boards and cabling.',
+        'Configured and calibrated the Dynamixel servos with Dynamixel Wizard.',
+        'Handled hardware troubleshooting and maintenance during testing and live demonstrations.'
+      ],
+      tools: ['Autodesk Eagle', 'Dynamixel Wizard', 'Dynamixel servos'],
+      result: 'The team brought its robots to the national round of the Indonesian Robot Contest (KRI) in 2024.',
+      image: IMG + 'robot-contest.jpg', focus: '50% 68%', media: '',
+      renders: [
+        { image: IMG + 'robot-contest.jpg', caption: 'The team at the Indonesian Robot Contest (KRI) national round, 2024' },
+        { image: IMG + 'robot-pcb.jpg', caption: 'Circuit board for the robot' }
+      ]
     },
     {
-      featured: true, type: 'image', category: 'Embedded', year: '2025',
+      featured: true, type: 'render', category: 'Embedded', year: '2025', period: 'Feb – Nov 2025',
       title: 'Cow Anomaly Tracking',
       role: 'Capstone project, DTETI FT UGM',
-      description: 'STM32-based IoT monitor that reads load-cell and temperature sensors and sends the data over MQTT. Designed multi-layer PCBs, switched to perfboard assembly to keep the hardware on schedule, and tested the system on the bench and in the field.',
-      image: IMG + 'capstone-console.jpg', media: IMG + 'capstone-console.jpg'
+      problem: 'A drop in appetite is an early sign of illness in dairy cows, but feeding is still mostly checked by hand. Our team built a sensor system that records feeding data and detects anomalies.',
+      work: [
+        'Designed multi-layer PCBs, then switched to hand-assembled perfboard to keep the hardware on schedule.',
+        'Developed STM32 firmware for load-cell and temperature sensor calibration and MQTT communication.',
+        'Tested the system on the bench and in the field.'
+      ],
+      tools: ['STM32', 'MQTT', 'Load cell', 'PCB design'],
+      result: 'The team finished a feeder prototype, tested it in the field, and presented it at an exhibition booth.',
+      image: IMG + 'capstone-booth.jpg', focus: '50% 78%', media: '',
+      renders: [
+        { image: IMG + 'capstone-booth.jpg', caption: 'The team and the feeder prototype at the exhibition booth' },
+        { image: IMG + 'capstone-console.jpg', caption: 'Firmware console during MQTT testing' }
+      ]
     },
     {
-      type: 'image', category: 'Research', year: '2026',
+      type: 'image', category: 'Research', year: '2026', period: 'Dec 2025 – Apr 2026',
       title: 'Solar Paint',
       role: 'Sustainable manufacturing project, ERIC UGM',
-      description: 'Assisted faculty research on photovoltaic solar paint by preparing precursor solutions for thin-film formulation and running the SILAR deposition process.',
-      image: IMG + 'solar-paint.jpg', media: IMG + 'solar-paint.jpg'
+      problem: 'Faculty research on photovoltaic solar paint needs thin-film material that is prepared step by step in the laboratory.',
+      work: [
+        'Prepared precursor solutions for the thin-film formulation.',
+        'Ran the SILAR deposition process under faculty research guidelines.'
+      ],
+      tools: ['SILAR'],
+      image: IMG + 'solar-paint.jpg', media: '',
+      renders: [
+        { image: IMG + 'solar-paint.jpg', caption: 'Preparing a precursor solution' }
+      ]
     },
     {
-      type: 'image', category: 'Community', year: '2025',
+      type: 'render', category: 'Community', year: '2025', period: 'Jul 2025',
       title: 'Street Lighting Optimization',
       role: 'Community service, KKN-PPM UGM',
-      description: 'Surveyed underlit areas of a village, planned the lamp layout, and added light sensors so the lamps switch on automatically. Led the on-site installation.',
-      image: IMG + 'street-lighting.jpg', media: IMG + 'street-lighting.jpg'
+      problem: 'Some areas of the village were underlit at night.',
+      work: [
+        'Surveyed the underlit areas and planned the lamp layout.',
+        'Added light sensors so the lamps work automatically.',
+        'Led the on-site installation.'
+      ],
+      tools: ['Light sensors'],
+      result: 'The street lights were installed on site. They switch on automatically, which avoids unnecessary power use.',
+      image: IMG + 'street-lamp.jpg', media: '',
+      renders: [
+        { image: IMG + 'street-lamp.jpg', caption: 'Preparing a lamp for installation' },
+        { image: IMG + 'street-lighting.jpg', caption: 'On-site work in the village' }
+      ]
     },
     {
-      type: 'image', category: 'PCB', year: '2024',
+      type: 'render', category: 'PCB', year: '2024', period: 'May – Jul 2024',
       title: 'SI-LINTANG Electric Wildlife Barrier',
       role: 'Electronics & Instrumentation Lab, DIKE FMIPA UGM',
-      description: 'Soldered PCBs from the technical schematics and completed the mechanical assembly of prototypes for an electric barrier that reduces conflict between wildlife and people.',
-      image: IMG + 'silintang.jpg', media: IMG + 'silintang.jpg'
+      problem: 'Wild animals can cause faults on the electricity network. SI-LINTANG is a PLN innovation that keeps them away, for a more reliable network and safer animals.',
+      work: [
+        'Soldered the prototype PCBs from the technical schematics.',
+        'Completed the mechanical assembly to the design specifications.',
+        'Worked with the development team on the prototyping process.'
+      ],
+      tools: ['PCB soldering'],
+      image: IMG + 'silintang.jpg', media: '',
+      renders: [
+        { image: IMG + 'silintang.jpg', caption: 'Prototype electronics on the workbench' },
+        { image: IMG + 'silintang-team.jpg', caption: 'The SI-LINTANG project team with the prototypes' }
+      ]
     },
     {
-      type: 'image', category: 'Training', year: '2026',
+      type: 'image', category: 'Training', year: '2026', period: 'Jul – Nov 2026',
       title: 'Overseas Technical Talent Training Program',
       role: 'Korea Chamber of Commerce and Industry (KCCI) & UGM',
-      description: 'Three modules: schematic and PCB layout in Altium Designer, HDL simulation in Icarus Verilog with implementation on a Zybo board in Vivado, and core-level firmware debugging in STM32CubeIDE. Best Participant in the Korean language class (200 hours, beginner level, highest score 97/100).',
-      image: IMG + 'kcci-altium.jpg', media: IMG + 'kcci-altium.jpg'
+      problem: 'Practice hardware engineering from PCB design to digital logic and firmware.',
+      work: [
+        'Electronic Hardware Design: schematics and PCB layouts in Altium Designer.',
+        'Semiconductor Design: HDL simulation in Icarus Verilog and implementation on a Zybo board with Vivado.',
+        'Firmware Development: core-level debugging in STM32CubeIDE.'
+      ],
+      tools: ['Altium Designer', 'Icarus Verilog', 'Vivado', 'Zybo', 'STM32CubeIDE'],
+      result: 'Best Participant in the Korean language class (200 hours, beginner level, highest score 97/100).',
+      image: IMG + 'kcci-altium.jpg', media: '',
+      renders: [
+        { image: IMG + 'kcci-altium.jpg', caption: 'PCB layout in Altium Designer' }
+      ]
     },
     {
-      type: 'image', category: 'Training', year: '2024',
+      type: 'image', category: 'Training', year: '2024', period: 'Oct – Nov 2024',
       title: 'Programmable Logic Controller (PLC) Training',
       role: 'KMTETI FT UGM',
-      description: 'Wrote ladder logic programs in EcoStruxure Machine Expert for automated control sequences, configured digital I/O mapping, timers, and counters, and verified the logic in simulation.',
-      image: IMG + 'plc-wiring.jpg', media: IMG + 'plc-wiring.jpg'
+      problem: 'Learn how industrial automation is controlled with a PLC.',
+      work: [
+        'Wrote ladder logic programs for automated control sequences.',
+        'Configured digital I/O mapping, timers, and counters.',
+        'Simulated and verified the logic.'
+      ],
+      tools: ['EcoStruxure Machine Expert'],
+      image: IMG + 'plc-wiring.jpg', media: '',
+      renders: [
+        { image: IMG + 'plc-wiring.jpg', caption: 'Wiring practice during the training' }
+      ]
     }
   ],
 
@@ -182,7 +264,7 @@ export default {
     title: 'WORK, LAB & TEAMS',
     resume: 'RESUME',
     experiences: [
-      { date: 'APR 2026 · PRESENT', title: 'Research Assistant', place: 'Energy Transition Team, LKFT UGM', text: 'Coordinate operations, reporting, and communication between internal researchers and external partners on national energy studies, including solar PV feasibility, regional grid masterplans, electric stove conversion, transmission routing through protected forest, and renewable energy tariffs. I also open national focus group discussions for the team.' },
+      { date: 'APR 2026 · PRESENT', title: 'Research Assistant', place: 'Energy Transition Team, LKFT UGM', image: IMG + 'lkft-discussion.jpg', caption: 'Group photo after a discussion session with the energy studies team and partners', text: 'Coordinate operations, reporting, and communication between internal researchers and external partners on national energy studies, including solar PV feasibility, regional grid masterplans, electric stove conversion, transmission routing through protected forest, and renewable energy tariffs. I also open national focus group discussions for the team.' },
       { date: 'AUG 2025 – DEC 2026', title: 'Mentor & Curriculum Developer', place: 'Jago Robotika', text: 'Wrote structured learning modules and taught programming and hardware basics in interactive classes. Mentored student teams building working prototypes for robotics competitions.' },
       { date: 'JAN – FEB 2025', title: 'Electrical Engineer Intern', place: 'PT Vale Indonesia Tbk', text: 'Observed daily electrical operations and field maintenance at a mining facility, then wrote a technical study report that links the on-site inspections to power engineering principles and industry standards.' },
       { date: 'SEP – DEC 2024', title: 'Laboratory Assistant', place: 'Basic Science Laboratory, DTETI FT UGM', text: 'Supervised undergraduate lab sessions on basic electric circuits, electronic components, and measuring instruments. Helped students troubleshoot their experiments while keeping the lab safe and the measurements accurate.' }
@@ -215,6 +297,11 @@ export default {
   footer: { text: year => `© ${year} NURHALIZAH SALZABILA TAPPI.`, top: 'Back to top' },
 
   dialog: {
+    problem: 'THE PROBLEM',
+    goal: 'THE GOAL',
+    work: 'WHAT I DID',
+    tools: 'TOOLS',
+    result: 'RESULT',
     close: 'Close',
     loading: 'Loading film…',
     failed: 'The preview could not be loaded. Open the original source to watch it.',

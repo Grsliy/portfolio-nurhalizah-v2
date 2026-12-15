@@ -68,61 +68,141 @@ export default {
 
   projects: [
     {
-      featured: true, type: 'render', category: '전력전자', year: '2026',
+      featured: true, type: 'render', category: '전력전자', year: '2026', period: '2025.12 – 2026.06',
       title: 'Typhoon HIL 기반 계통 추종형 인버터',
       role: '학부 졸업 논문',
-      description: 'PLECS로 계통 추종형 인버터 제어기를 설계해 TI F28069M 마이크로컨트롤러에서 실행하고, Typhoon HIL604의 가상 계통과 연결해 실시간으로 계통 동기화를 검증했습니다. 제어기는 PLL, dq 좌표계의 외부 전력 루프와 내부 전류 루프로 구성됩니다. 계통 조건 변화와 전력 지령 계단 변화에서 안정성과 동적 응답을 시험했습니다.',
+      problem: '계통에 연결된 인버터는 계통 조건이 바뀌어도 계통과 동기화를 유지해야 합니다.',
+      work: [
+        'PLL, dq 좌표계의 외부 전력 루프와 내부 전류 루프로 구성된 제어기를 PLECS로 설계했습니다.',
+        'TI F28069M 마이크로컨트롤러에서 제어기를 실행하고 Typhoon HIL604의 가상 인버터 및 계통과 연결했습니다.',
+        '계통 조건 변화와 전력 지령 계단 변화에서 계통 동기화를 시험했습니다.'
+      ],
+      tools: ['PLECS', 'TI F28069M', 'Typhoon HIL604'],
+      result: '계통 조건이 변하는 상황에서 제어 안정성과 시스템 응답을 실시간으로 검증했습니다.',
       image: IMG + 'thesis-setup.jpg', media: '',
-      renders: [{ image: IMG + 'thesis-setup.jpg' }, { image: IMG + 'thesis-control.png' }]
+      renders: [
+        { image: IMG + 'thesis-setup.jpg', caption: '시험 구성: PLECS, TI F28069M 보드, Typhoon HIL604' },
+        { image: IMG + 'thesis-control.png', caption: 'PLECS 제어기 모델' }
+      ]
     },
     {
-      featured: true, type: 'image', category: 'PCB', year: '2025',
+      featured: true, type: 'render', category: 'PCB', year: '2025', period: '2023.11 – 2025.08',
       title: '휴머노이드 댄스 로봇',
       role: '가자마다 로봇팀 전자 엔지니어',
-      description: 'Autodesk Eagle로 전원 분배 PCB를 설계하고 보드 조립과 배선을 맡았으며, Dynamixel Wizard로 Dynamixel 서보를 설정하고 보정했습니다. 시험과 시연 중 하드웨어 문제를 진단하고 정비했습니다.',
-      image: IMG + 'robot-pcb.jpg', media: IMG + 'robot-pcb.jpg'
+      problem: '휴머노이드 댄스 로봇은 스마트 서보로 움직이므로 안정적인 전원과 세밀한 보정이 필요합니다.',
+      work: [
+        'Autodesk Eagle로 전원 분배 PCB를 설계하고 보드 조립과 배선을 맡았습니다.',
+        'Dynamixel Wizard로 Dynamixel 서보를 설정하고 보정했습니다.',
+        '시험과 시연 중 하드웨어 문제를 진단하고 정비했습니다.'
+      ],
+      tools: ['Autodesk Eagle', 'Dynamixel Wizard', 'Dynamixel 서보'],
+      result: '팀은 2024년 인도네시아 로봇 대회(KRI) 전국 대회에 로봇을 출전시켰습니다.',
+      image: IMG + 'robot-contest.jpg', focus: '50% 68%', media: '',
+      renders: [
+        { image: IMG + 'robot-contest.jpg', caption: '2024년 인도네시아 로봇 대회(KRI) 전국 대회에서 팀과 함께' },
+        { image: IMG + 'robot-pcb.jpg', caption: '로봇용 PCB' }
+      ]
     },
     {
-      featured: true, type: 'image', category: '임베디드', year: '2025',
+      featured: true, type: 'render', category: '임베디드', year: '2025', period: '2025.02 – 2025.11',
       title: '소 이상 징후 추적 시스템',
       role: '캡스톤 프로젝트, DTETI FT UGM',
-      description: '로드셀과 온도 센서 데이터를 읽어 MQTT로 전송하는 STM32 기반 IoT 가축 모니터링 장치입니다. 다층 PCB를 설계했고, 일정을 맞추기 위해 만능기판 조립으로 전환한 뒤 실험실과 현장에서 시스템을 검증했습니다.',
-      image: IMG + 'capstone-console.jpg', media: IMG + 'capstone-console.jpg'
+      problem: '식욕 감소는 젖소 질병의 초기 신호이지만, 사료 섭취는 아직 대부분 사람이 직접 확인합니다. 우리 팀은 섭취 데이터를 기록하고 이상 징후를 감지하는 센서 시스템을 만들었습니다.',
+      work: [
+        '다층 PCB를 설계했고, 일정을 맞추기 위해 만능기판 수작업 조립으로 전환했습니다.',
+        '로드셀과 온도 센서 보정, MQTT 통신을 위한 STM32 펌웨어를 개발했습니다.',
+        '실험실과 현장에서 시스템을 시험했습니다.'
+      ],
+      tools: ['STM32', 'MQTT', '로드셀', 'PCB 설계'],
+      result: '팀은 급이기 시제품을 완성해 현장에서 시험하고 전시 부스에서 발표했습니다.',
+      image: IMG + 'capstone-booth.jpg', focus: '50% 78%', media: '',
+      renders: [
+        { image: IMG + 'capstone-booth.jpg', caption: '전시 부스에서 팀과 급이기 시제품' },
+        { image: IMG + 'capstone-console.jpg', caption: 'MQTT 시험 중인 펌웨어 콘솔' }
+      ]
     },
     {
-      type: 'image', category: '연구', year: '2026',
+      type: 'image', category: '연구', year: '2026', period: '2025.12 – 2026.04',
       title: '솔라 페인트',
       role: '지속가능 제조 프로젝트, ERIC UGM',
-      description: '태양광 페인트 연구에서 박막 재료용 전구체 용액을 준비하고 SILAR 공정을 수행해 교수진의 연구를 보조했습니다.',
-      image: IMG + 'solar-paint.jpg', media: IMG + 'solar-paint.jpg'
+      problem: '태양광 페인트 연구에는 실험실에서 단계별로 준비한 박막 재료가 필요합니다.',
+      work: [
+        '박막 재료용 전구체 용액을 준비했습니다.',
+        '교수진의 연구 지침에 따라 SILAR 증착 공정을 수행했습니다.'
+      ],
+      tools: ['SILAR'],
+      image: IMG + 'solar-paint.jpg', media: '',
+      renders: [
+        { image: IMG + 'solar-paint.jpg', caption: '전구체 용액 준비' }
+      ]
     },
     {
-      type: 'image', category: '지역사회', year: '2025',
+      type: 'render', category: '지역사회', year: '2025', period: '2025.07',
       title: '가로등 최적화',
       role: '지역사회 봉사 프로젝트, KKN-PPM UGM',
-      description: '마을에서 조명이 부족한 구역을 조사해 가로등 배치를 계획하고, 조도 센서를 달아 자동으로 켜지도록 했습니다. 현장 설치 작업을 이끌었습니다.',
-      image: IMG + 'street-lighting.jpg', media: IMG + 'street-lighting.jpg'
+      problem: '마을의 일부 구역은 밤에 조명이 부족했습니다.',
+      work: [
+        '조명이 부족한 구역을 조사하고 가로등 배치를 계획했습니다.',
+        '조도 센서를 달아 가로등이 자동으로 작동하도록 했습니다.',
+        '현장 설치 작업을 이끌었습니다.'
+      ],
+      tools: ['조도 센서'],
+      result: '가로등을 현장에 설치했습니다. 자동으로 켜지기 때문에 불필요한 전력 사용을 줄입니다.',
+      image: IMG + 'street-lamp.jpg', media: '',
+      renders: [
+        { image: IMG + 'street-lamp.jpg', caption: '설치할 등 준비' },
+        { image: IMG + 'street-lighting.jpg', caption: '마을 현장 작업' }
+      ]
     },
     {
-      type: 'image', category: 'PCB', year: '2024',
+      type: 'render', category: 'PCB', year: '2024', period: '2024.05 – 2024.07',
       title: 'SI-LINTANG 전기식 야생동물 차단 장치',
       role: '전자·계측 연구실, DIKE FMIPA UGM',
-      description: '야생동물과 사람 사이의 충돌을 줄이는 전기 차단 장치의 시제품을 위해 회로도에 맞춰 PCB를 납땜하고 기구 조립을 마쳤습니다.',
-      image: IMG + 'silintang.jpg', media: IMG + 'silintang.jpg'
+      problem: '야생동물은 전력망에 고장을 일으킬 수 있습니다. SI-LINTANG은 동물의 접근을 막아 전력망의 신뢰성과 동물의 안전을 지키는 PLN의 혁신 장치입니다.',
+      work: [
+        '회로도에 맞춰 시제품 PCB를 납땜했습니다.',
+        '설계 사양에 따라 기구 조립을 마쳤습니다.',
+        '개발팀과 함께 시제품 제작 과정을 진행했습니다.'
+      ],
+      tools: ['PCB 납땜'],
+      image: IMG + 'silintang.jpg', media: '',
+      renders: [
+        { image: IMG + 'silintang.jpg', caption: '작업대 위의 시제품 전자 회로' },
+        { image: IMG + 'silintang-team.jpg', caption: '시제품을 든 SI-LINTANG 프로젝트 팀' }
+      ]
     },
     {
-      type: 'image', category: '교육', year: '2026',
+      type: 'image', category: '교육', year: '2026', period: '2026.07 – 2026.11',
       title: '해외 기술인재 양성 과정',
       role: '대한상공회의소(KCCI) & UGM',
-      description: 'Altium Designer를 이용한 회로도·PCB 설계, Icarus Verilog HDL 시뮬레이션과 Vivado를 이용한 Zybo 보드 구현, STM32CubeIDE 코어 수준 펌웨어 디버깅의 세 모듈을 이수했습니다. 한국어 수업 최우수 수강생(200시간, 초급, 최고 점수 97/100)으로 선정되었습니다.',
-      image: IMG + 'kcci-altium.jpg', media: IMG + 'kcci-altium.jpg'
+      problem: 'PCB 설계부터 디지털 논리, 펌웨어까지 하드웨어 엔지니어링을 실습합니다.',
+      work: [
+        '전자 하드웨어 설계: Altium Designer로 회로도와 PCB 레이아웃을 설계했습니다.',
+        '반도체 설계: Icarus Verilog로 HDL을 시뮬레이션하고 Vivado로 Zybo 보드에 구현했습니다.',
+        '펌웨어 개발: STM32CubeIDE에서 코어 수준 디버깅을 했습니다.'
+      ],
+      tools: ['Altium Designer', 'Icarus Verilog', 'Vivado', 'Zybo', 'STM32CubeIDE'],
+      result: '한국어 수업 최우수 수강생(200시간, 초급, 최고 점수 97/100)으로 선정되었습니다.',
+      image: IMG + 'kcci-altium.jpg', media: '',
+      renders: [
+        { image: IMG + 'kcci-altium.jpg', caption: 'Altium Designer PCB 레이아웃' }
+      ]
     },
     {
-      type: 'image', category: '교육', year: '2024',
+      type: 'image', category: '교육', year: '2024', period: '2024.10 – 2024.11',
       title: 'PLC 교육',
       role: 'KMTETI FT UGM',
-      description: 'EcoStruxure Machine Expert로 자동 제어 시퀀스용 래더 로직을 작성하고, 디지털 I/O 매핑, 타이머, 카운터를 설정한 뒤 시뮬레이션으로 동작을 확인했습니다.',
-      image: IMG + 'plc-wiring.jpg', media: IMG + 'plc-wiring.jpg'
+      problem: 'PLC로 산업 자동화를 제어하는 방법을 배웁니다.',
+      work: [
+        '자동 제어 시퀀스용 래더 로직을 작성했습니다.',
+        '디지털 I/O 매핑, 타이머, 카운터를 설정했습니다.',
+        '시뮬레이션으로 로직의 동작을 확인했습니다.'
+      ],
+      tools: ['EcoStruxure Machine Expert'],
+      image: IMG + 'plc-wiring.jpg', media: '',
+      renders: [
+        { image: IMG + 'plc-wiring.jpg', caption: '교육 중 배선 실습' }
+      ]
     }
   ],
 
@@ -175,7 +255,7 @@ export default {
     title: '업무, 실험실, 팀',
     resume: '이력서',
     experiences: [
-      { date: '2026.04 · 현재', title: '연구 보조원', place: 'LKFT UGM 에너지 전환팀', text: '태양광 발전 타당성 조사, 지역 전력망 마스터플랜, 전기레인지 전환, 보호림 구간 송전선로 경로 선정, 신재생 에너지 요금 정책 등 국가 에너지 연구에서 내부 연구진과 외부 협력 기관 사이의 운영, 보고, 소통을 조율합니다. 국가 단위 포커스 그룹 토의(FGD)의 개회도 맡고 있습니다.' },
+      { date: '2026.04 · 현재', title: '연구 보조원', place: 'LKFT UGM 에너지 전환팀', image: IMG + 'lkft-discussion.jpg', caption: '에너지 연구팀과 협력 기관이 함께한 토의 후 단체 사진', text: '태양광 발전 타당성 조사, 지역 전력망 마스터플랜, 전기레인지 전환, 보호림 구간 송전선로 경로 선정, 신재생 에너지 요금 정책 등 국가 에너지 연구에서 내부 연구진과 외부 협력 기관 사이의 운영, 보고, 소통을 조율합니다. 국가 단위 포커스 그룹 토의(FGD)의 개회도 맡고 있습니다.' },
       { date: '2025.08 – 2026.12', title: '멘토 및 교육과정 개발자', place: 'Jago Robotika', text: '구조화된 학습 모듈을 만들고, 참여형 수업에서 프로그래밍과 하드웨어 기초를 가르쳤습니다. 로봇 대회에 출전하는 학생 팀이 작동하는 시제품을 완성하도록 지도했습니다.' },
       { date: '2025.01 – 2025.02', title: '전기 엔지니어 인턴', place: 'PT Vale Indonesia Tbk', text: '광산 시설의 일상적인 전기 설비 운영과 현장 유지보수를 관찰하고, 현장 점검 내용을 전력 공학 원리 및 산업 표준과 연결한 기술 보고서를 작성했습니다.' },
       { date: '2024.09 – 2024.12', title: '실험 조교', place: 'DTETI FT UGM 기초과학실험실', text: '기초 전기회로, 전자 부품, 측정 장비를 다루는 학부 실험 수업을 지도했습니다. 학생들의 실험 문제 해결을 돕고, 실험실 안전과 정확한 측정을 관리했습니다.' }
@@ -206,6 +286,11 @@ export default {
   footer: { text: year => `© ${year} NURHALIZAH SALZABILA TAPPI.`, top: '맨 위로' },
 
   dialog: {
+    problem: '배경',
+    goal: '목표',
+    work: '맡은 일',
+    tools: '사용 도구',
+    result: '결과',
     close: '닫기',
     loading: '영상을 불러오는 중…',
     failed: '미리보기를 불러오지 못했습니다. 원본 링크에서 확인해 주세요.',
